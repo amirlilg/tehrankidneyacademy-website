@@ -22,14 +22,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Restore licensed font
-        env:
-          PINAR_FONT_PART_1: ${{ secrets.PINAR_FONT_PART_1 }}
-          PINAR_FONT_PART_2: ${{ secrets.PINAR_FONT_PART_2 }}
-        run: |
-          test -n "$PINAR_FONT_PART_1" && test -n "$PINAR_FONT_PART_2" || { echo "Pinar font secrets are missing"; exit 1; }
-          mkdir -p src/assets/fonts
-          printf '%s%s' "$PINAR_FONT_PART_1" "$PINAR_FONT_PART_2" | base64 --decode > src/assets/fonts/Pinar-DS4-FD-Bold.woff2
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
