@@ -1,0 +1,100 @@
+---
+import MainLayout from "../layouts/MainLayout.astro"
+import { site } from "../site"
+
+const importantLinks = [
+  { label: "دوره‌ها", href: site.links.courses },
+  { label: "ثبت‌نام", href: site.links.registration },
+  { label: "منابع آموزشی", href: site.links.resources },
+].filter((link) => link.href)
+---
+
+<MainLayout>
+  <div class="page">
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="eyebrow">کنار شما، برای سلامت کلیه</p>
+          <h1 id="intro-title">{site.name}</h1>
+          <p class="intro-description">{site.description}</p>
+          <div class="doctor">
+            <p>{site.doctor}</p>
+            <span>{site.specialty}</span>
+          </div>
+        </div>
+        <div class="intro-mark">
+          <img src="/assets/logo.png" alt={`لوگوی ${site.name}`} width="350" height="350" />
+        </div>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="section-kicker">ویزیت آنلاین</p>
+          <h2 id="contact-title">هماهنگی ویزیت</h2>
+        </div>
+
+        <div class="visit-grid">
+          {site.social.whatsapp && (
+            <a class="visit-card" href={site.social.whatsapp} target="_blank" rel="noopener noreferrer">
+              <img src="/assets/whatsapp-icon.png" alt="" width="48" height="48" />
+              <span class="visit-card-copy">
+                <strong>واتساپ</strong>
+                <small>پیام برای هماهنگی ویزیت</small>
+                <bdi dir="ltr">@{site.username}</bdi>
+              </span>
+              <span class="card-action" aria-hidden="true">گفت‌وگو</span>
+            </a>
+          )}
+          {site.social.bale && (
+            <a class="visit-card" href={site.social.bale} target="_blank" rel="noopener noreferrer">
+              <img src="/assets/bale-icon.png" alt="" width="48" height="48" />
+              <span class="visit-card-copy">
+                <strong>بله</strong>
+                <small>پیام برای هماهنگی ویزیت</small>
+                <bdi dir="ltr">@{site.username}</bdi>
+              </span>
+              <span class="card-action" aria-hidden="true">گفت‌وگو</span>
+            </a>
+          )}
+        </div>
+      </section>
+
+      <section class="other-section" aria-labelledby="other-title">
+        <div class="section-heading">
+          <p class="section-kicker">ارتباط با آکادمی</p>
+          <h2 id="other-title">سایر روش‌های ارتباط</h2>
+        </div>
+
+        <div class="secondary-grid">
+          {site.social.instagram && (
+            <a class="secondary-card" href={site.social.instagram} target="_blank" rel="noopener noreferrer">
+              <img src="/assets/instagram-icon.png" alt="" width="36" height="36" />
+              <span class="secondary-card-copy">
+                <strong>آموزش‌های آکادمی در اینستاگرام</strong>
+                <bdi dir="ltr">@{site.username}</bdi>
+              </span>
+              <span class="card-action" aria-hidden="true">مشاهده</span>
+            </a>
+          )}
+          <a class="secondary-card save-contact" href="/contact.vcf" download="tehran-kidney-academy.vcf">
+            <span class="contact-symbol" aria-hidden="true">+</span>
+            <span class="secondary-card-copy">
+              <strong>ذخیره در مخاطبین</strong>
+              <bdi dir="ltr">{site.phone}</bdi>
+            </span>
+            <span class="card-action" aria-hidden="true">ذخیره</span>
+          </a>
+        </div>
+      </section>
+
+      {importantLinks.length > 0 && (
+        <section class="resources" aria-labelledby="resources-title">
+          <h2 id="resources-title">لینک‌های مهم</h2>
+          <div class="resource-links">
+            {importantLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          </div>
+        </section>
+      )}
+    </main>
+  </div>
+</MainLayout>

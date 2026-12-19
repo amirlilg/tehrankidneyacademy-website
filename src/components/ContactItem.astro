@@ -1,0 +1,15 @@
+---
+interface ContactItemProps {
+  icon: string
+  label: string
+  value: string
+}
+---
+
+<div class="flex items-start space-x-3">
+  <span class="text-2xl">{icon}</span>
+  <div>
+    <p class="font-medium text-kidney-siyah">{label}</p>
+    <p class="text-kidney-muted line-through">{value}</p>
+  </div>
+</div>

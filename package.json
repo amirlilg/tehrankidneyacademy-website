@@ -1,0 +1,32 @@
+{
+  "name": "tehrankidneyacademy-website",
+  "version": "1.0.0",
+  "description": "simple website for Tehran Kidney Academy",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "test": "astro build && node --test",
+    "build": "astro build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirlilg/tehrankidneyacademy-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/amirlilg/tehrankidneyacademy-website/issues"
+  },
+  "homepage": "https://github.com/amirlilg/tehrankidneyacademy-website#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,17 @@
+---
+interface SocialLinkProps {
+  href: string
+  label: string
+  iconSrc: string
+}
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex items-center gap-2 bg-kidney-cream text-kidney-siyah px-4 py-2 rounded-full hover:bg-kidney-light-red transition-colors"
+>
+  <img src={iconSrc} alt={label} class="h-5 w-auto" />
+  <span class="font-medium">{label}</span>
+</a>

@@ -1,0 +1,23 @@
+---
+export default function Badge({
+  label,
+  variant = "secondary",
+}: {
+  label: string
+  variant?: "secondary" | "primary"
+}) {
+  const variants = {
+    secondary: "bg-kidney-light-gray text-kidney-siyah",
+    primary: "bg-kidney-red text-kidney-cream",
+  }
+
+  <span
+    class="
+      ${variants[variant]}
+      px-3 py-1 rounded-full text-xs font-medium
+      ${variants[variant].includes('bg') ? 'shadow-sm' : ''}
+    "
+  >
+    {label}
+  </span>
+}

@@ -1,0 +1,18 @@
+---
+interface LinkButtonProps {
+  to: string
+  label: string
+  variant?: "primary" | "secondary"
+}
+---
+
+<a
+  href={to}
+  class="
+    bg-kidney-red text-kidney-cream hover:bg-kidney-light-red
+    px-6 py-2 rounded-full font-medium text-sm
+    transition-colors
+  "
+>
+  {label}
+</a>
